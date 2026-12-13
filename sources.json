@@ -1,0 +1,23 @@
+{
+  "version": "2.6.0",
+  "x86_64-linux": {
+    "appimage": {
+      "url": "https://finalstrackercdn.tyr.gg/2.6.0/Finals.id%20Companion%20App_2.6.0_amd64.AppImage",
+      "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    "deb": {
+      "url": "https://finalstrackercdn.tyr.gg/2.6.0/Finals.id%20Companion%20App_2.6.0_amd64.deb",
+      "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    }
+  },
+  "aarch64-linux": {
+    "appimage": {
+      "url": "https://finalstrackercdn.tyr.gg/2.6.0/Finals.id%20Companion%20App_2.6.0_aarch64.AppImage",
+      "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    },
+    "deb": {
+      "url": "https://finalstrackercdn.tyr.gg/2.6.0/Finals.id%20Companion%20App_2.6.0_arm64.deb",
+      "hash": "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    }
+  }
+}
