@@ -9,7 +9,8 @@ FEED="https://finalstrackercdn.tyr.gg/latest.json"
 # Public minisign key from the desktop app's tauri.conf.json (plugins.updater.pubkey).
 PUBKEY_B64="dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVCNUVEREY3NTc5OTBFRTkKUldUcERwbFg5OTFlVytRQjAvQzBhTGtjb3JYTUdhbEx0VXFhdGU2QVFHOVNlbTk4a2o2SVNqNDEK"
 
-# The .deb and .deb.sig URLs follow from the AppImage URL (confirmed pattern): # <version>/Finals.id%20Companion%20App_<version>_amd64.deb and _arm64.deb, each with .sig beside it.
+# The .deb and .deb.sig URLs follow from the AppImage URL (confirmed pattern):
+# <version>/Finals.id%20Companion%20App_<version>_amd64.deb and _arm64.deb, each with .sig beside it.
 deb_url() { # <appimage url> <deb arch>
   printf '%s' "$1" | sed -E "s/_(amd64|aarch64)\.AppImage\$/_$2.deb/"
 }
