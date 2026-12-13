@@ -1,0 +1,52 @@
+name: update
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  # Optional instant trigger from the desktop release workflow.
+  repository_dispatch:
+    types: [finals-id-release]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: cachix/install-nix-action@v31
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            allow-unfree = true
+      - name: Update sources.json
+        run: sh scripts/update.sh
+      - name: Test the change
+        id: test
+        run: |
+          if git diff --quiet -- sources.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          nix build .#default .#appimage --no-link
+          # aarch64 is evaluated only. This runner cannot build it.
+          nix eval --raw .#packages.aarch64-linux.default.drvPath
+          nix eval --raw .#packages.aarch64-linux.appimage.drvPath
+          # Commits by GITHUB_TOKEN do not start check.yml, so run the check here.
+          nix flake check
+      - name: Commit and push
+        if: steps.test.outputs.changed == 'true'
+        run: |
+          version=$(jq -r .version sources.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources.json
+          git commit -m "Update to ${version}"
+          git push
