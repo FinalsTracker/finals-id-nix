@@ -1,10 +1,8 @@
 name: update
 
 on:
-  schedule:
-    - cron: "17 * * * *"
   workflow_dispatch:
-  # Optional instant trigger from the desktop release workflow.
+  # The desktop release workflow sends finals-id-release after it uploads the files.
   repository_dispatch:
     types: [finals-id-release]
 
@@ -26,6 +24,9 @@ jobs:
             experimental-features = nix-command flakes
             allow-unfree = true
       - name: Update sources.json
+        env:
+          UPDATE_RETRIES: "10"
+          UPDATE_RETRY_DELAY: "60"
         run: sh scripts/update.sh
       - name: Test the change
         id: test

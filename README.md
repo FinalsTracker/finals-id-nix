@@ -68,9 +68,7 @@ hardware.graphics.enable = true;
 
 The app does not update itself when you install it with Nix.
 
-A job in this repo checks the finals.id update feed every hour. It waits until every file of a new release is online and every signature checks out. It then builds the packages, runs `nix flake check` and commits the new `sources.json`.
-
-The flake follows each app release within about an hour. Run `nix flake update finals-id` to get it.
+The desktop release workflow starts the update after it uploads the app files. The job waits until every file of the new release is online and every signature checks out. It waits up to 10 minutes. It then builds the packages, runs `nix flake check` and commits the new `sources.json`.  The flake follows each app release within minutes. Run `nix flake update finals-id` to get it.  If the flake lags, a maintainer runs the update workflow by hand in the Actions tab.
 
 ## Report problems
 

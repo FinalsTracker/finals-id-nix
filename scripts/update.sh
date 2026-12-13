@@ -9,8 +9,7 @@ FEED="https://finalstrackercdn.tyr.gg/latest.json"
 # Public minisign key from the desktop app's tauri.conf.json (plugins.updater.pubkey).
 PUBKEY_B64="dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDVCNUVEREY3NTc5OTBFRTkKUldUcERwbFg5OTFlVytRQjAvQzBhTGtjb3JYTUdhbEx0VXFhdGU2QVFHOVNlbTk4a2o2SVNqNDEK"
 
-# How the .deb and .deb.sig URLs follow from the AppImage URL. Change only these two lines
-# when the desktop release names them differently. Arch names are the .deb ones (amd64, arm64).
+# The .deb and .deb.sig URLs follow from the AppImage URL (confirmed pattern): # <version>/Finals.id%20Companion%20App_<version>_amd64.deb and _arm64.deb, each with .sig beside it.
 deb_url() { # <appimage url> <deb arch>
   printf '%s' "$1" | sed -E "s/_(amd64|aarch64)\.AppImage\$/_$2.deb/"
 }
@@ -22,7 +21,16 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+# The release trigger arrives right after the upload, so files may lag. The workflow sets
+# UPDATE_RETRIES=10. Each retry restarts the script after UPDATE_RETRY_DELAY seconds.
+# Locally the default is one try. sources.json is only written at the very end.
 skip() {
+  attempt=${UPDATE_ATTEMPT:-1}
+  if [ "$attempt" -lt "${UPDATE_RETRIES:-1}" ]; then
+    echo "attempt $attempt: $*. Retrying in ${UPDATE_RETRY_DELAY:-60} s." >&2
+    sleep "${UPDATE_RETRY_DELAY:-60}"
+    UPDATE_ATTEMPT=$((attempt + 1)) exec sh "$0"
+  fi
   echo "::warning::no update: $*" >&2
   echo "no update: $*"
   exit 0
