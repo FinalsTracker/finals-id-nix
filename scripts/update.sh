@@ -64,7 +64,9 @@ fi
 
 # fetch_verified <url> <sig file>: prefetch, verify, print the SRI hash.
 fetch_verified() {
-  info=$(nixcmd store prefetch-file --json "$1") || return 1
+  # The CDN file names contain spaces, which a store path name cannot hold.
+  name=$(basename "$1" | sed 's/%20/-/g')
+  info=$(nixcmd store prefetch-file --json --name "$name" "$1") || return 1
   path=$(printf '%s' "$info" | jq -r '.storePath')
   minisign_run -V -m "$path" -p "$tmp/pub.pub" -x "$2" >&2 || return 1
   printf '%s' "$info" | jq -r '.hash'
