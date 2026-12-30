@@ -1,23 +1,23 @@
 {
-  "version": "2.8.4",
+  "version": "2.8.5",
   "x86_64-linux": {
     "appimage": {
-      "url": "https://finalstrackercdn.tyr.gg/2.8.4/Finals.id%20Companion%20App_2.8.4_amd64.AppImage",
-      "hash": "sha256-4Aqm+bXJ4KChitwATXmzqSOhdqirXsubObPED2MdN0s="
+      "url": "https://finalstrackercdn.tyr.gg/2.8.5/Finals.id%20Companion%20App_2.8.5_amd64.AppImage",
+      "hash": "sha256-j/bo0MywQXBtn1QEBq+FpZ6DmVysh5HaDsmW00byzqc="
     },
     "deb": {
-      "url": "https://finalstrackercdn.tyr.gg/2.8.4/Finals.id%20Companion%20App_2.8.4_amd64.deb",
-      "hash": "sha256-aZZa53egVN0vchhbtwkfDWK5S+JpruPgE7vdCr4btig="
+      "url": "https://finalstrackercdn.tyr.gg/2.8.5/Finals.id%20Companion%20App_2.8.5_amd64.deb",
+      "hash": "sha256-UKfEk+y3gblMuj61UdOD6peZQnws0URv9eqPh52+UWc="
     }
   },
   "aarch64-linux": {
     "appimage": {
-      "url": "https://finalstrackercdn.tyr.gg/2.8.4/Finals.id%20Companion%20App_2.8.4_aarch64.AppImage",
-      "hash": "sha256-u5WrZRIXhPZ5i+2RANQ/xxo+uDLGAdgbZlLa33M/vD0="
+      "url": "https://finalstrackercdn.tyr.gg/2.8.5/Finals.id%20Companion%20App_2.8.5_aarch64.AppImage",
+      "hash": "sha256-tOiqu//9AXnvo4QH27QFCv3Mv5zASQSi/JoZXoiMmnc="
     },
     "deb": {
-      "url": "https://finalstrackercdn.tyr.gg/2.8.4/Finals.id%20Companion%20App_2.8.4_arm64.deb",
-      "hash": "sha256-NiGU90dArlcDvQZOJO3+qnfKC/GKMy5J+FtAGi7SQEQ="
+      "url": "https://finalstrackercdn.tyr.gg/2.8.5/Finals.id%20Companion%20App_2.8.5_arm64.deb",
+      "hash": "sha256-m3IYc+Ea1b6OB9Zinwdo6my3DSlecohrOr6gSxkGjlE="
     }
   }
 }
